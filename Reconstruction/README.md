@@ -23,9 +23,32 @@
 | Splat Scale / Opacity Scale | 1 / 1 |
 
 - 1 unit ≈ 1 m. Floor is at y = 0, ceiling ≈ 3.5 m.
-- XR Origin start = position of the corridor photo (`video/vid_020`), eye height 1.45 m.
+- XR Origin start = position of the corridor photo (`video/vid_020`).
+- Eye height is fixed at 1.45 m (XR Origin: Tracking Origin Mode = Device, Camera Y Offset = 1.45). The splat breaks up a lot if the eye is ~10 cm higher or lower, so we do not use the real head height.
 - The splat looks good only near the photo positions. That is why we use
-  teleport anchors at photo positions: `Anchor_Koridor`, `Anchor_KimyasalDolap`, `Anchor_Tezgah`.
+  teleport anchors at photo positions: `Anchor_Koridor`, `Anchor_KimyasalDolap`, `Anchor_Pencere`.
 
 ## Headset
 Quest 2 → the splat is shown through **Quest Link** (Windows PC), not as a standalone Android build.
+
+## Colliders (added by Taha)
+Added inside prefab `Env_Lab` as a new child group `Colliders`.
+
+| Object | Type | Center (world = prefab local) | Size |
+|---|---|---|---|
+| `Colliders/Bench_Left_Corridor` | BoxCollider | -2.03, 0.425, 4.25 | 0.74, 0.85, 3.30 |
+
+- This is the long left-hand bench/cabinet block you see from `Anchor_Koridor`. Front face at x = -1.66, top at y = 0.85 m,
+  covering z = 2.6 to 5.9. It does not touch the Floor or any teleport anchor.
+- How it was measured: the Gaussians of `lab_splat_clean.ply` were transformed into Unity space with the `Lab_3DGS` transform,
+  then the bench base line and top edge were read from screenshots rendered through the real splat renderer.
+  Agreement with the render is about 5-10 cm.
+- **Not done yet:** the other tables, the walls and the right-hand cabinets. In those places the splat is sparse or blurry
+  (README above: it only looks good near the photo positions), so positions could not be measured reliably.
+  Rather than add a wrong collider, they are left out. They need to be placed by eye in the Unity Editor.
+- Note: the rig only teleports (no walking controller), so these colliders mainly stop teleport rays and physical
+  interactions; they cannot stop a user who walks around inside their real room.
+
+Tested headless in Unity 6000.3.28f1 (splat loads with 867,788 Gaussians, no missing references, no console errors,
+protected values unchanged, rays hit the bench where expected, none of the 3 anchors blocked).
+Quest Link and the 72 FPS target have NOT been tested.
