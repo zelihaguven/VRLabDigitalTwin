@@ -1,0 +1,71 @@
+{
+  "description": "COLMAP world -> splat (gsplat training) coordinates. p_splat = scale * R @ p_colmap + t, i.e. p_splat = M @ [p_colmap, 1]. Computed exactly as gsplat v1.5.3 simple_trainer (normalize_world_space=True): T2 @ T1, no upside-down flip was applied. The exported PLY was not transformed back, so lab_splat_clean.ply is in these splat coordinates. Same COLMAP frame as undist1200/sparse/0 (115 images); normalization computed from the 96 cameras and 18970 points used in training.",
+  "matrix_4x4": [
+    [
+      0.1708975043,
+      -0.0008466883,
+      0.2451869032,
+      -1.5390335815
+    ],
+    [
+      -0.2449044402,
+      0.0137892767,
+      0.1707482426,
+      -1.0322371699
+    ],
+    [
+      -0.0117961666,
+      -0.298550549,
+      0.00719107,
+      -0.0617602957
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "scale": 0.29887002416481223,
+  "rotation_3x3": [
+    [
+      0.5718121273,
+      -0.0028329649,
+      0.8203797082
+    ],
+    [
+      -0.819434605,
+      0.0461380386,
+      0.5713127072
+    ],
+    [
+      -0.0394692195,
+      -0.9989310565,
+      0.0240608606
+    ]
+  ],
+  "translation": [
+    -1.5390335815,
+    -1.0322371699,
+    -0.0617602957
+  ],
+  "check": "COLMAP points after this transform lie on the splat: median distance to nearest Gaussian 0.017 splat units",
+  "unity_Lab_3DGS_object": {
+    "position": [
+      -0.636,
+      1.63,
+      6.071
+    ],
+    "rotation_euler": [
+      -90,
+      116.9,
+      0
+    ],
+    "scale": [
+      -2.037,
+      2.037,
+      2.037
+    ],
+    "note": "Splat object transform in the Main scene (branch colmap-3dgs-status). Colliders parented under Lab_3DGS only need the matrix above."
+  }
+}

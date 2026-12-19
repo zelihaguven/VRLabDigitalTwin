@@ -52,3 +52,11 @@ Added inside prefab `Env_Lab` as a new child group `Colliders`. No existing obje
 Tested headless in Unity 6000.3.28f1 (splat loads with 867,788 Gaussians, no missing references, no console errors,
 protected values unchanged, rays hit the bench where expected, none of the 3 anchors blocked).
 Quest Link and the 72 FPS target have NOT been tested.
+
+## COLMAP to splat transform (added by Taha)
+- File: Reconstruction/colmap_to_splat_transform.json (from Zeliha; same COLMAP frame as colmap_sparse_model/).
+- Formula: p_splat = scale * R @ p_colmap + t, then Unity: world = T + Rot(-90, 116.9, 0) * (S * p_splat) with the Lab_3DGS values above.
+- Checks that passed:
+  - Clean set rebuilt with scripts/clean_colmap.py: 96 images, 18,970 points (same as the team's numbers).
+  - Camera ideo/vid_020.jpg maps to world (0.199, 1.452, 0.301). Anchor_Koridor is at (0.20, 0, 0.30) and the eye height is 1.45 m.
+- Not yet verified: wall and table positions. Plane fits on the clean points give candidates, but the floor is sparse in the points, and the bench top (0.85 m) is only a weak signal. No new colliders were added from these fits.
